@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FjordStay Cabins — Bergen, Norway</title>
+<meta name="description" content="Premium fjord cabins near Bergen, Norway. Choose a cabin, pick dates and guests, see the live total and book on WhatsApp.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="#top">FJORD<span>STAY</span></a>
+  <nav class="nav-links">
+    <a href="#cabins">Cabins</a><a href="#booking">Booking</a><a href="#experiences">Experiences</a><a href="#bergen">Bergen</a>
+  </nav>
+  <button class="btn btn-accent nav-cta" id="navBook" type="button">Book a cabin <span class="badge" id="navBadge">3 nights</span></button>
+</header>
+
+<main id="top">
+  <!-- Pinned scroll-zoom hero -->
+  <section class="hero-wrap" id="heroWrap" aria-label="FjordStay Cabins hero">
+    <div class="hero-sticky">
+      <img class="hero-img" id="heroImg" src="assets/fjord-wide.jpg" alt="Grass-roof cabins above a calm Norwegian fjord near Bergen">
+      <div class="hero-shade"></div>
+      <div class="hero-copy" id="heroCopy">
+        <p class="eyebrow">Bergen · Norway · Fjord cabins</p>
+        <h1>Wake up where<br>the fjord <em>whispers.</em></h1>
+        <p class="hero-sub">Six private cabins between pine forest and still water — wood fire, sauna steam, and mornings with no alarm but the light.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent btn-lg" href="#cabins">Choose your cabin</a>
+          <a class="btn btn-ghost btn-lg" href="#booking">Check dates &amp; price</a>
+        </div>
+        <p class="hero-note">Demo prices in EUR · Final confirmation by the host on WhatsApp</p>
+      </div>
+      <div class="hero-meta"><span>60.39° N</span><span>5.32° E</span><span>Scroll</span></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section class="intro reveal">
+    <p class="eyebrow dark">The FjordStay way</p>
+    <h2>Small cabins. <em>Enormous</em> quiet.</h2>
+    <p class="lead">Every cabin faces water or forest, carries its own firewood stack, and sits a short drive from Bergen's Bryggen wharf. Pick a cabin below, set your dates, and watch the total build itself — no hidden steps.</p>
+    <div class="stats">
+      <div><strong>6</strong><span>private cabins</span></div>
+      <div><strong>25 min</strong><span>from Bryggen, Bergen</span></div>
+      <div><strong>4.9</strong><span>guest rating (demo)</span></div>
+      <div><strong>€0</strong><span>booking fee</span></div>
+    </div>
+  </section>
+
+  <section class="cabins" id="cabins">
+    <div class="section-head reveal">
+      <div><p class="eyebrow dark">Stay with us</p><h2>Choose your <em>cabin</em></h2></div>
+      <div class="rail-controls">
+        <button class="arrow" id="railPrev" type="button" aria-label="Previous cabins">&#8592;</button>
+        <button class="arrow" id="railNext" type="button" aria-label="Next cabins">&#8594;</button>
+      </div>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="Cabin filters">
+      <button class="chip active" data-filter="all" type="button">All cabins</button>
+      <button class="chip" data-filter="fjordfront" type="button">Fjordfront</button>
+      <button class="chip" data-filter="forest" type="button">Forest &amp; snow</button>
+      <button class="chip" data-filter="family" type="button">Sleeps 4+</button>
+    </div>
+    <div class="rail" id="rail" aria-label="Cabin rail, drag to scroll"></div>
+    <p class="rail-hint">Drag the rail, use the arrows, or tap a cabin to price it below.</p>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="booking-grid">
+      <div class="booking-form reveal">
+        <p class="eyebrow">Live booking builder</p>
+        <h2>Dates, guests,<br><em>one honest total.</em></h2>
+        <label class="field"><span>Cabin</span>
+          <select id="cabinSelect"></select>
+        </label>
+        <div class="date-row">
+          <label class="field"><span>Check-in</span><input type="date" id="checkIn"></label>
+          <label class="field"><span>Check-out</span><input type="date" id="checkOut"></label>
+        </div>
+        <div class="field"><span>Guests</span>
+          <div class="stepper">
+            <button type="button" id="guestMinus" aria-label="Fewer guests">−</button>
+            <strong id="guestCount">2</strong>
+            <button type="button" id="guestPlus" aria-label="More guests">+</button>
+            <small id="guestHint"></small>
+          </div>
+        </div>
+        <fieldset class="extras">
+          <legend>Add to your stay</legend>
+          <label><input type="checkbox" class="extra" value="breakfast"> Fjord breakfast basket <span>€18 / guest / night</span></label>
+          <label><input type="checkbox" class="extra" value="sauna"> Private floating sauna <span>€35 / stay</span></label>
+          <label><input type="checkbox" class="extra" value="hottub"> Wood-fired hot tub, pre-heated <span>€45 / stay</span></label>
+          <label><input type="checkbox" class="extra" value="late"> Late check-out, 2 pm <span>€25 / stay</span></label>
+        </fieldset>
+        <p class="helper" id="helperText" role="status"></p>
+      </div>
+
+      <aside class="summary reveal" id="summaryCard" aria-label="Booking summary">
+        <img id="summaryImg" src="assets/cabin-sod.jpg" alt="Selected cabin">
+        <div class="summary-body">
+          <p class="eyebrow dark">Your stay</p>
+          <h3 id="summaryName">—</h3>
+          <p class="summary-meta" id="summaryMeta">—</p>
+          <dl class="lines" id="summaryLines"></dl>
+          <div class="total-row"><span>Total (demo, EUR)</span><strong id="summaryTotal">€0</strong></div>
+          <p class="summary-note">No payment here. Send the request on WhatsApp and the host confirms availability and final price.</p>
+          <button class="btn btn-accent btn-lg btn-block" id="openDrawer" type="button">Review &amp; book</button>
+          <button class="btn btn-outline btn-block" id="whatsDirect" type="button">Send straight to WhatsApp</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="experiences" id="experiences">
+    <div class="section-head reveal"><div><p class="eyebrow dark">While you are here</p><h2>Fire, water, <em>slow days</em></h2></div></div>
+    <div class="exp-grid">
+      <article class="exp reveal"><img loading="lazy" src="assets/interior.jpg" alt="Cabin living room with stone fireplace and tall windows"><h3>Fireside evenings</h3><p>Stone fireplace, wool throws and a window seat made for watching weather cross the fjord.</p></article>
+      <article class="exp reveal"><img loading="lazy" src="assets/hottub.jpg" alt="Wooden hot tub steaming in snow beside a cabin"><h3>Hot tub in the snow</h3><p>Wood-fired and pre-heated on request — steam on your shoulders, mountains in front of you.</p></article>
+      <article class="exp reveal"><img loading="lazy" src="assets/sauna.jpg" alt="Floating wooden sauna on a misty forest lake"><h3>Floating sauna</h3><p>Heat, then a brave plunge straight off the deck. The Norwegian way, done properly.</p></article>
+      <article class="exp reveal"><img loading="lazy" src="assets/cabin-glass.jpg" alt="Glass cabin under the northern lights over calm water"><h3>Aurora nights</h3><p>On clear winter nights the glass cabin turns the sky into the ceiling. No wake-up call needed.</p></article>
+    </div>
+  </section>
+
+  <section class="bergen" id="bergen">
+    <div class="bergen-grid">
+      <img class="reveal" loading="lazy" src="assets/bergen.jpg" alt="Colourful Bryggen wharf houses and boats in Bergen harbour">
+      <div class="reveal">
+        <p class="eyebrow dark">Base camp: Bergen</p>
+        <h2>City colour,<br><em>cabin quiet.</em></h2>
+        <p class="lead">Spend the morning among Bryggen's painted wharf houses and the fish market, then drive twenty-five minutes and hear nothing but water against the dock. FjordStay is built for both halves of that day.</p>
+        <ul class="ticks">
+          <li>Self check-in with key box, any hour</li>
+          <li>Firewood, linen and towels included</li>
+          <li>Kayaks and rowing boat at the dock (demo)</li>
+          <li>Free parking beside every cabin</li>
+        </ul>
+        <a class="btn btn-accent" href="#booking">Price my dates</a>
+      </div>
+    </div>
+    <figure class="wide reveal">
+      <img loading="lazy" src="assets/hero.jpg" alt="Wooden cabin on a rocky shore under dramatic fjord mountains">
+      <figcaption>The shore cabin at first light — coffee outside, whatever the season.</figcaption>
+    </figure>
+  </section>
+
+  <section class="faq reveal">
+    <p class="eyebrow dark">Good to know</p>
+    <h2>Before you <em>pack</em></h2>
+    <details><summary>Are these prices final?</summary><p>Prices on this page are demo prices in EUR. The host confirms availability and the final price on WhatsApp before anything is booked.</p></details>
+    <details><summary>How does booking work?</summary><p>Choose a cabin, dates and guests, review the summary, then send it to WhatsApp. No card is taken on this website.</p></details>
+    <details><summary>What if we are more guests than the cabin sleeps?</summary><p>The builder warns you and the helper text suggests a larger cabin. Extra guests beyond two add €15 per guest per night (demo).</p></details>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-big">FJORD<em>STAY</em></p>
+  <div class="foot-grid">
+    <p>FjordStay Cabins<br>Near Bergen, Norway</p>
+    <p>WhatsApp<br><a href="https://wa.me/923012481127" target="_blank" rel="noopener">+92 301 2481127</a></p>
+    <p>Email<br><a href="mailto:aibcsuleman2105@gmail.com">aibcsuleman2105@gmail.com</a></p>
+    <p>Demo website<br>Prices in EUR, for demonstration</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Booking drawer" aria-hidden="true">
+  <button class="drawer-close" id="closeDrawer" type="button" aria-label="Close booking panel">×</button>
+  <p class="eyebrow dark">Almost there</p>
+  <h3 id="drawerName">Your cabin</h3>
+  <img id="drawerImg" src="assets/cabin-sod.jpg" alt="Selected cabin">
+  <dl class="lines" id="drawerLines"></dl>
+  <div class="total-row"><span>Total (demo, EUR)</span><strong id="drawerTotal">€0</strong></div>
+  <label class="field"><span>Your name</span><input type="text" id="guestName" placeholder="e.g. Ahmed Khan" autocomplete="name"></label>
+  <label class="field"><span>Note for the host (optional)</span><input type="text" id="guestNote" placeholder="Arrival time, celebration, anything"></label>
+  <button class="btn btn-accent btn-lg btn-block" id="sendWhats" type="button">Send booking on WhatsApp</button>
+  <p class="summary-note">This opens WhatsApp with your stay written out. The host confirms availability and final price — nothing is charged here.</p>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
